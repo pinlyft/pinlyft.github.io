@@ -129,7 +129,7 @@ const CONFIG = Object.freeze({
     data.set("niche", NICHE);
     if (score) data.set("lead_score", score);
     data.set("market", IS_CA ? "Canada" : "India");
-    data.set("privacy_policy_version", "2026-11-25");
+    data.set("privacy_policy_version", "2026-11-28");
     if (typeof window.pinlyftAttribution === "function") {
       const attribution = window.pinlyftAttribution();
       Object.keys(attribution).forEach(key => data.set(key, attribution[key]));

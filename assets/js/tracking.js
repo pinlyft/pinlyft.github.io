@@ -7,7 +7,7 @@
 const TRACKING = Object.freeze({
   ga4MeasurementId: "G-SKXHN88BCW",
   clarityProjectId: "zj68pkfoz3",
-  metaPixelId: ""
+  metaPixelId: "1199606042731360"
 });
 
 (() => {
@@ -81,7 +81,7 @@ const TRACKING = Object.freeze({
     if (typeof window.gtag === "function") window.gtag("event", name, payload);
     if (typeof window.clarity === "function") window.clarity("event", name);
     if (typeof window.fbq === "function") {
-      if (name === "generate_lead") window.fbq("track", "Lead");
+      if (name === "generate_lead") window.fbq("track", "Lead", { content_category: props.niche || "clinic", content_name: props.lead_score || "n/a" });
       if (name === "whatsapp_click") window.fbq("track", "Contact");
     }
   };
@@ -90,7 +90,7 @@ const TRACKING = Object.freeze({
   function showBar() {
     const bar = document.createElement("div");
     bar.className = "consent-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Analytics choice");
-    bar.innerHTML = '<p>We use analytics (Google Analytics and Microsoft Clarity) to see which pages help business owners and to fix what doesn\'t. No ads tracking without your OK. <a href="/privacy.html#cookies">Privacy Policy</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No thanks</button><button type="button" class="button" data-consent="granted">Accept analytics</button></div>';
+    bar.innerHTML = '<p>We use Google Analytics, Microsoft Clarity and the Meta Pixel to see which pages and ads help business owners. None of them load unless you accept. <a href="/privacy.html#cookies">Privacy Policy</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No thanks</button><button type="button" class="button" data-consent="granted">Accept</button></div>';
     bar.addEventListener("click", (event) => {
       const choice = event.target.getAttribute && event.target.getAttribute("data-consent");
       if (!choice) return;
