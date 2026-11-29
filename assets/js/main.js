@@ -92,6 +92,29 @@ const CONFIG = Object.freeze({
     return "";
   };
   form.querySelectorAll('[name="role"]').forEach(radio => radio.addEventListener("change", updateRole));
+  // Two-step form: contact basics first, qualifying questions second. Without JS, everything shows.
+  const STEP1 = ["name", "phone", "clinic_name", "city"];
+  const step2Els = [...form.querySelectorAll(".field, fieldset, label.consent, #submit-application")].filter(el => {
+    if (el.matches(".field")) { const c = el.querySelector("input, select, textarea"); return c && !STEP1.includes(c.name); }
+    return true;
+  });
+  const stepLabel = document.createElement("p"); stepLabel.className = "fine form-step"; stepLabel.textContent = "Step 1 of 2: takes 30 seconds";
+  const nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "button"; nextBtn.id = "form-next"; nextBtn.textContent = "Continue";
+  const firstGrid = form.querySelector(".form-grid");
+  if (firstGrid && step2Els.length) {
+    firstGrid.before(stepLabel); firstGrid.after(nextBtn);
+    step2Els.forEach(el => { el.hidden = true; });
+    nextBtn.addEventListener("click", () => {
+      const p = normalizePhone(phone.value);
+      phone.setCustomValidity(p ? "" : (IS_CA ? "Enter a valid 10-digit Canadian phone number, optionally with +1." : "Enter a valid 10-digit Indian mobile number starting with 6–9, optionally with +91."));
+      for (const n of STEP1) { const el = form.elements[n]; if (el && !el.reportValidity()) return; }
+      step2Els.forEach(el => { el.hidden = false; });
+      nextBtn.remove(); stepLabel.textContent = "Step 2 of 2: a few quick questions so we call the right people first";
+      if (typeof window.pinlyftTrack === "function") window.pinlyftTrack("form_step2", { niche: NICHE });
+      const first = step2Els.find(el => el.querySelector && el.querySelector("select, input"));
+      const f = first && first.querySelector("select, input"); if (f) f.focus();
+    });
+  }
   updateRole();
   const normalizePhone = value => {
     const cleaned = value.trim().replace(/[\s()-]/g, "");
@@ -141,7 +164,7 @@ const CONFIG = Object.freeze({
       showFeedback(IS_CA ? "Thanks! Siddharth will call or text you within one business day (Mon–Fri, 9am–1pm ET)." : "Thanks! We'll WhatsApp you within working hours (Mon–Sat, 10am–7pm).");
       submit.textContent = "Application sent";
       form.querySelectorAll("input, select").forEach(field => { field.disabled = true; });
-      if (typeof window.pinlyftTrack === "function") window.pinlyftTrack("generate_lead", { niche: NICHE, market: IS_CA ? "CA" : "IN", lead_score: score || "n/a", role: roleValue(), clinic_type: form.elements.clinic_type.value, city: form.elements.city.value, heard_from: form.elements.heard_from.value });
+      if (typeof window.pinlyftTrack === "function") window.pinlyftTrack("generate_lead", { niche: NICHE, market: IS_CA ? "CA" : "IN", lead_score: score || "n/a", role: roleValue(), clinic_type: form.elements.clinic_type.value, city: form.elements.city.value, heard_from: form.elements.heard_from ? form.elements.heard_from.value : "n/a" });
     } catch (error) {
       showFeedback(error.name === "AbortError" ? "We couldn't confirm delivery in time. Please WhatsApp us to check before submitting again." : "We couldn't send your application. Please try again, or WhatsApp us now.");
       submit.textContent = "Try sending again";
