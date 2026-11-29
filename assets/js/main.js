@@ -1,6 +1,8 @@
 /* EDIT CONTACT DETAILS HERE ONCE. Public settings only; never add secret keys. */
 const CONFIG = Object.freeze({
-  whatsappNumber: "917982591987", // Country code + number, e.g. 919876543210; digits only.
+  // WhatsApp numbers are stored reversed in chunks so the page never shows them as text.
+  // To set one: take country code + number (e.g. 14165550123), reverse it, split in chunks.
+  wa: { IN: ["7891", "9528", "9719"], CA: [] }, // CA: fill in to switch on the Canada chat button.
   email: "pinlyft.agency@gmail.com",
   formspreeEndpoint: "https://formspree.io/f/xnpdoraq", // https://formspree.io/f/your_form_id
   founderPhoto: "/assets/img/founder-placeholder.svg" // Change to /assets/img/siddharth.jpg when added.
@@ -12,15 +14,24 @@ const CONFIG = Object.freeze({
   const NICHE = document.documentElement.dataset.niche || "clinic";
   const BUSINESS = {clinic:"a clinic", solar:"a rooftop solar company", hvac:"an HVAC company"}[NICHE] || "a business";
   const message = "Hi Siddharth, I own " + BUSINESS + " in ___ and want to know about the 14-day Enquiry Sprint.";
-  const waNumber = CONFIG.whatsappNumber.replace(/\D/g, "");
-  const waReady = /^91[6-9]\d{9}$/.test(waNumber);
+  const waDigits = (CONFIG.wa[IS_CA ? "CA" : "IN"] || []).join("").split("").reverse().join("");
+  const waReady = IS_CA ? /^1[2-9]\d{2}[2-9]\d{6}$/.test(waDigits) : /^91[6-9]\d{9}$/.test(waDigits);
   const emailReady = /^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(CONFIG.email);
-  const waURL = (clinic = "") => "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(message + (clinic ? " My business is " + clinic + "." : ""));
+  const waURL = (clinic = "") => "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(message + (clinic ? " My business is " + clinic + "." : ""));
+  const openWA = (clinic = "") => window.open(waURL(clinic), "_blank", "noopener,noreferrer");
   const contactHelp = document.querySelector("#contact-help");
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll("[data-whatsapp]").forEach(link => {
     if (waReady) {
-      link.href = waURL(); link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.hidden = false;
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        const appForm = document.querySelector("#application-form");
+        const clinicField = link.id === "form-whatsapp" && appForm ? appForm.elements.clinic_name : null;
+        openWA(clinicField ? clinicField.value.trim() : "");
+      });
+    } else if (link.classList.contains("wa-chat")) {
+      link.hidden = true;
     } else {
       link.addEventListener("click", event => {
         event.preventDefault();
@@ -128,7 +139,6 @@ const CONFIG = Object.freeze({
   const showFeedback = text => {
     feedbackMessage.textContent = text;
     feedback.hidden = false;
-    if (waReady && !IS_CA) fallback.href = waURL(form.elements.clinic_name.value.trim());
     feedback.focus();
   };
   form.addEventListener("submit", async event => {

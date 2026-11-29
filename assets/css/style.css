@@ -16,3 +16,7 @@
 .application [hidden]{display:none!important}
 .application #form-next{width:100%;margin-top:22px}
 .application .form-step{margin:0 0 10px;font-weight:600}
+.wa-chat{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:16;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 18px;border-radius:99px;background:#1f8f4e;color:#fff;font-weight:600;font-size:.875rem;text-decoration:none;box-shadow:0 6px 24px #143b2933}
+.wa-chat:hover{background:#17733e;color:#fff}
+.wa-chat svg{width:22px;height:22px;flex-shrink:0}
+@media(max-width:700px){.wa-chat{right:auto;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;justify-content:center}.wa-chat span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
