@@ -7,7 +7,7 @@
 const TRACKING = Object.freeze({
   ga4MeasurementId: "G-SKXHN88BCW",
   clarityProjectId: "zj68pkfoz3",
-  metaPixelId: "1199606042731360"
+  metaPixelId: "" // Removed 30 Nov 2026: leads now come through Meta Instant Forms / WhatsApp, which need no Pixel.
 });
 
 (() => {
@@ -90,7 +90,7 @@ const TRACKING = Object.freeze({
   function showBar() {
     const bar = document.createElement("div");
     bar.className = "consent-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Analytics choice");
-    bar.innerHTML = '<p>Analytics &amp; Meta Pixel load only if you accept. <a href="/privacy.html#cookies">Details</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No</button><button type="button" class="button" data-consent="granted">Accept</button></div>';
+    bar.innerHTML = '<p>Analytics loads only if you accept. <a href="/privacy.html#cookies">Details</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No</button><button type="button" class="button" data-consent="granted">Accept</button></div>';
     document.body.classList.add("has-consent-bar");
     bar.addEventListener("click", (event) => {
       const choice = event.target.getAttribute && event.target.getAttribute("data-consent");
