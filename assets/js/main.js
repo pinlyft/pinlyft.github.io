@@ -13,7 +13,7 @@ const CONFIG = Object.freeze({
   const IS_CA = document.documentElement.dataset.country === "CA";
   const NICHE = document.documentElement.dataset.niche || "clinic";
   const BUSINESS = {clinic:"a clinic", solar:"a rooftop solar company", hvac:"an HVAC company"}[NICHE] || "a business";
-  const message = "Hi Siddharth, I own " + BUSINESS + " in ___ and want to know about the 14-day Enquiry Sprint.";
+  const message = "Hi Siddharth, I own " + BUSINESS + ". Is my area open? My area: ___";
   const waDigits = (CONFIG.wa[IS_CA ? "CA" : "IN"] || []).join("").split("").reverse().join("");
   const waReady = IS_CA ? /^1[2-9]\d{2}[2-9]\d{6}$/.test(waDigits) : /^91[6-9]\d{9}$/.test(waDigits);
   const emailReady = /^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(CONFIG.email);
@@ -30,7 +30,7 @@ const CONFIG = Object.freeze({
         const clinicField = link.id === "form-whatsapp" && appForm ? appForm.elements.clinic_name : null;
         openWA(clinicField ? clinicField.value.trim() : "");
       });
-    } else if (link.classList.contains("wa-chat")) {
+    } else if (link.classList.contains("wa-chat") || link.classList.contains("wa-hero")) {
       link.hidden = true;
     } else {
       link.addEventListener("click", event => {
@@ -104,7 +104,7 @@ const CONFIG = Object.freeze({
   };
   form.querySelectorAll('[name="role"]').forEach(radio => radio.addEventListener("change", updateRole));
   // Two-step form: contact basics first, qualifying questions second. Without JS, everything shows.
-  const STEP1 = ["name", "phone", "clinic_name", "city"];
+  const STEP1 = ["name", "phone", "city"];
   const step2Els = [...form.querySelectorAll(".field, fieldset, label.consent, #submit-application")].filter(el => {
     if (el.matches(".field")) { const c = el.querySelector("input, select, textarea"); return c && !STEP1.includes(c.name); }
     return true;
