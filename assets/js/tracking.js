@@ -90,12 +90,14 @@ const TRACKING = Object.freeze({
   function showBar() {
     const bar = document.createElement("div");
     bar.className = "consent-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Analytics choice");
-    bar.innerHTML = '<p>We use Google Analytics, Microsoft Clarity and the Meta Pixel to see which pages and ads help business owners. None of them load unless you accept. <a href="/privacy.html#cookies">Privacy Policy</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No thanks</button><button type="button" class="button" data-consent="granted">Accept</button></div>';
+    bar.innerHTML = '<p>Analytics &amp; Meta Pixel load only if you accept. <a href="/privacy.html#cookies">Details</a></p><div class="consent-actions"><button type="button" class="button secondary" data-consent="denied">No</button><button type="button" class="button" data-consent="granted">Accept</button></div>';
+    document.body.classList.add("has-consent-bar");
     bar.addEventListener("click", (event) => {
       const choice = event.target.getAttribute && event.target.getAttribute("data-consent");
       if (!choice) return;
       store.set("localStorage", CONSENT_KEY, choice);
       bar.remove();
+      document.body.classList.remove("has-consent-bar");
       if (choice === "granted") loadAnalytics();
     });
     document.body.appendChild(bar);

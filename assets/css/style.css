@@ -20,3 +20,11 @@
 .wa-chat:hover{background:#17733e;color:#fff}
 .wa-chat svg{width:22px;height:22px;flex-shrink:0}
 @media(max-width:700px){.wa-chat{right:auto;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;justify-content:center}.wa-chat span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* Slim consent bar (29 Nov): one line, never covers Apply / WhatsApp buttons */
+.consent-bar{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));gap:10px;flex-wrap:nowrap;box-shadow:0 -4px 18px rgba(16,43,42,.08)}
+.consent-bar p{flex:1 1 auto;font-size:.8125rem;line-height:1.4}
+.consent-bar .consent-actions{width:auto;flex:0 0 auto;gap:6px}
+.consent-bar .consent-actions .button{flex:0 0 auto;min-height:40px;padding:8px 14px;font-size:.8125rem}
+body.has-consent-bar .floating-wa,body.has-consent-bar .wa-chat{bottom:calc(68px + env(safe-area-inset-bottom))}
+body.has-consent-bar .footer{padding-bottom:160px}
