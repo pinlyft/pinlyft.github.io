@@ -1,0 +1,7 @@
+/* Homepage additions using the existing soft-minimal palette. */
+.home-service-grid,.home-niche-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-service-card{display:block;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:24px;text-decoration:none}
+.home-service-card p:last-child{margin-bottom:0}.home-service-card h3{font-size:1.4rem}
+a.home-service-card:hover{border-color:var(--teal);background:var(--mint)}
+.premium-hero h1{font-size:clamp(2.4rem,5.5vw,4.8rem)}
+@media(max-width:700px){.home-service-grid,.home-niche-grid{grid-template-columns:1fr}.home-service-card{padding:26px}}
