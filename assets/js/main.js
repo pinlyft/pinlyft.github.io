@@ -2,7 +2,7 @@
 const CONFIG = Object.freeze({
   // WhatsApp numbers are stored reversed in chunks so the page never shows them as text.
   // To set one: take country code + number (e.g. 14165550123), reverse it, split in chunks.
-  wa: { IN: ["4595", "0600", "8819"], CA: ["3279", "7286", "141"] },
+  wa: { IN: ["7891", "9528", "9719"], CA: ["3279", "7286", "141"] },
   email: "pinlyft.agency@gmail.com",
   formspreeEndpoint: "https://formspree.io/f/xnpdoraq", // https://formspree.io/f/your_form_id
   founderPhoto: "/assets/img/founder-placeholder.svg" // Change to /assets/img/siddharth.jpg when added.
