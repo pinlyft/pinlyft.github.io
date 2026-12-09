@@ -2,7 +2,7 @@
 const CONFIG = Object.freeze({
   // WhatsApp numbers are stored reversed in chunks so the page never shows them as text.
   // To set one: take country code + number (e.g. 14165550123), reverse it, split in chunks.
-  wa: { IN: ["7891", "9528", "9719"], CA: ["3279", "7286", "141"] },
+  wa: { IN: ["7891", "9528", "9719"], CA: ["7891", "9528", "9719"] },
   email: "pinlyft.agency@gmail.com",
   formspreeEndpoint: "https://formspree.io/f/xnpdoraq", // https://formspree.io/f/your_form_id
   founderPhoto: "/assets/img/founder-placeholder.svg" // Change to /assets/img/siddharth.jpg when added.
@@ -15,9 +15,15 @@ const CONFIG = Object.freeze({
   const BUSINESS = {clinic:"a clinic", solar:"a rooftop solar company", hvac:"an HVAC company"}[NICHE] || "a business";
   const message = "Hi Siddharth, I own " + BUSINESS + ". Is my area open? My area: ___";
   const waDigits = (CONFIG.wa[IS_CA ? "CA" : "IN"] || []).join("").split("").reverse().join("");
-  const waReady = IS_CA ? /^1[2-9]\d{2}[2-9]\d{6}$/.test(waDigits) : /^91[6-9]\d{9}$/.test(waDigits);
+  const waReady = /^(?:91[6-9]\d{9}|1[2-9]\d{2}[2-9]\d{6})$/.test(waDigits);
   const emailReady = /^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(CONFIG.email);
-  const waURL = (clinic = "") => "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(message + (clinic ? " My business is " + clinic + "." : ""));
+  const waURL = (clinic = "") => {
+    const form = document.querySelector('#application-form[data-form="ontario"]');
+    const text = IS_CA && NICHE === "trades"
+      ? "Hi Siddharth, I run " + (form?.elements.trade.value || "[trade]") + " in " + (form?.elements.city.value || "[area]") + ", Ontario. Is my area open?"
+      : message + (clinic ? " My business is " + clinic + "." : "");
+    return "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(text);
+  };
   const openWA = (clinic = "") => window.open(waURL(clinic), "_blank", "noopener,noreferrer");
   const contactHelp = document.querySelector("#contact-help");
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
@@ -59,7 +65,7 @@ const CONFIG = Object.freeze({
     document.querySelectorAll(".reveal").forEach(el => { el.classList.add("ready"); observer.observe(el); });
   }
   const form = document.querySelector("#application-form");
-  if (!form) return;
+  if (!form || form.dataset.form === "ontario") return;
   const submit = document.querySelector("#submit-application");
   const phone = document.querySelector("#phone");
   const feedback = document.querySelector("#form-feedback");
