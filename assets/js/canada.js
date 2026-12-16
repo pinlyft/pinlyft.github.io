@@ -48,6 +48,7 @@
       const response = await fetch(CONFIG.formspreeEndpoint, {method: 'POST', body: data, headers: {Accept: 'application/json'}, signal: controller.signal});
       if (!response.ok) throw new Error('Submission failed');
       sent = true;
+      form.dataset.state = 'sent';
       submit.textContent = 'Enquiry sent';
       show('Thanks! Siddharth will respond to your enquiry within one business day.');
       form.querySelectorAll('input, select').forEach(field => { field.disabled = true; });

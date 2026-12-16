@@ -3,3 +3,20 @@
 @media(max-width:900px){.ca-plans{grid-template-columns:1fr}.ca-plan .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}.ca-steps{grid-template-columns:1fr 1fr}.ca-split{gap:32px}.ca-pilot{grid-template-columns:1fr;gap:24px}.ca-pilot-terms{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
 @media(max-width:700px){.ca-hero{padding-block:40px 24px}.ca-hero h1{font-size:clamp(2rem,8.6vw,3.2rem)}.ca-hero .intro{font-size:1rem}.ca-hero .actions .button{width:100%}.ca-trust-strip{gap:12px;flex-wrap:wrap;justify-content:flex-start;font-size:.78rem}.ca-trust-strip span:before{content:'✓ ';color:var(--teal)}.ca-split,.ca-rebates,.ca-deliverables{grid-template-columns:1fr;gap:22px}.ca-panel,.ca-pilot{padding:24px}.ca-pilot h3{font-size:1.6rem}.ca-pilot .checks,.ca-plan .checks{grid-template-columns:1fr}.ca-steps{gap:24px 18px}.ca-steps h3{font-size:1rem}.ca-steps p{font-size:.875rem}.ca-deliverables{padding-top:0}.ca-footer{padding-bottom:50px}.ca-footer nav{gap:8px 20px}.ca-compare caption{font-size:1rem}.ca-plan{padding:26px}.ca-plan.recommended{padding:25px}}
 .ca-plan .plan-top .pill{display:inline-block;background:var(--mint);border:1px solid #c4dcd3;border-radius:99px;color:var(--teal);font-weight:600}
+
+/* Reel-inspired micro-interactions: fixed hit areas and no artificial delays. */
+.canada-page .header nav.ca-nav-enhanced{position:relative;isolation:isolate;gap:8px}
+.ca-nav-enhanced a{position:relative;padding-inline:15px;z-index:1;border-radius:99px}
+.ca-nav-enhanced a[aria-current="location"]{color:var(--teal)}
+.ca-nav-marker{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;background:var(--mint);border:1px solid var(--line);border-radius:99px;pointer-events:none;opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.canada-page .ca-magnetic{position:relative;isolation:isolate;background:transparent;border-color:transparent;transform:none!important}
+.ca-magnetic:before{content:'';position:absolute;inset:0;background:var(--teal);border:1px solid var(--teal);border-radius:inherit;z-index:-1;transform:translate(var(--mag-x,0px),var(--mag-y,0px));transition:transform .18s ease-out,background .2s;pointer-events:none}
+.ca-magnetic:hover:before{background:#105e56}
+.ca-magnetic-label{transform:translate(calc(var(--mag-x,0px)*1.4),calc(var(--mag-y,0px)*1.4));transition:transform .18s ease-out;pointer-events:none}
+#application-form[data-form="ontario"] #submit-application{position:relative;overflow:hidden;isolation:isolate;transition:background .25s,border-radius .25s,opacity .25s}
+#application-form[data-form="ontario"][aria-busy="true"] #submit-application{border-radius:14px;opacity:1;background:#105e56;cursor:wait}
+#application-form[data-form="ontario"][aria-busy="true"] #submit-application:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 20%,#ffffff32 50%,transparent 80%);transform:translateX(-100%);animation:ca-sending 1.3s ease-in-out infinite}
+#application-form[data-state="sent"] #submit-application{opacity:1;background:#e9f5ef;color:var(--teal);border-color:#a9cbbd}
+@keyframes ca-sending{to{transform:translateX(100%)}}
+@media(max-width:700px){.ca-nav-enhanced a{padding-inline:12px}.canada-page .header nav.ca-nav-enhanced{gap:0}}
+@media(prefers-reduced-motion:reduce){.ca-nav-marker,.ca-magnetic:before,.ca-magnetic-label{transition:none;transform:none}.ca-nav-marker{transition:none}.ca-magnetic:before,.ca-magnetic-label{transform:none!important}#application-form[data-form="ontario"][aria-busy="true"] #submit-application:before{animation:none;background:#ffffff12;transform:none}}
